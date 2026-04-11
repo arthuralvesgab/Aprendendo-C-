@@ -1,0 +1,156 @@
+using System;
+using System.Collections.Generic;
+
+class List
+{
+    static List<double> numeros = new List<double>();
+    static void Main()
+    {
+        bool executando = true;
+
+        while (executando)
+        {
+            int opcao = MostrarMenu();
+
+            switch (opcao)
+            {
+                case 1:
+                AdicionarNumero();
+                break;
+
+                case 2:
+                MostrarResultados();
+                break;
+
+                case 3:
+                MostrarOrdenados();
+                break;
+
+                case 4:
+                BuscarNumero();
+                break;
+                
+                case 5:
+                MaioreMenor();
+                break;
+
+                case 6:
+                Console.WriteLine("Saindo...");
+                executando = false;
+                break;
+
+                default:
+                Console.WriteLine("Opção inválida!");
+                break;
+
+            }
+        }
+    }
+    static int MostrarMenu()
+    {
+        Console.WriteLine("\n--- Menu ---");
+        Console.WriteLine("1 - Adicionar número");
+        Console.WriteLine("2 - Ver resultados");
+        Console.WriteLine("3 - Ver números ordenados");
+        Console.WriteLine("4 - Buscar número");
+        Console.WriteLine("5 - Ver maior e menor número");
+        Console.WriteLine("6 - Sair");
+        while (true)
+        {
+            string entrada = Console.ReadLine() ?? "";
+
+            if (int.TryParse(entrada, out int opcao))
+            return opcao;
+
+            Console.WriteLine("Digite um número válido!");
+        }
+    }
+    static void AdicionarNumero()
+    {
+        double numero = LerNumero("Digite um número:");
+        numeros.Add(numero);
+        Console.WriteLine("Número adicionado!");
+
+    }
+    static void MostrarResultados()
+    {
+        if (numeros.Count == 0)
+        {
+            Console.WriteLine("Nenhum número adicionado!");
+            return;
+        }
+        double soma = 0;
+
+        foreach (double n in numeros)
+        {
+            soma += n;
+        }
+        double media = soma / numeros.Count;
+        Console.WriteLine($"\nQuantidade: {numeros.Count}");
+        Console.WriteLine($"Soma: {soma}");
+        Console.WriteLine($"Média: {media}");
+        
+    }
+    static void MostrarOrdenados()
+    {
+        if (numeros.Count == 0)
+        {
+            Console.WriteLine("Lista vazia!");
+            return;
+        }
+        List<double> Copia = new List<double>(numeros);
+        Copia.Sort();
+
+        Console.WriteLine("\nNúmeros ordenados:");
+        foreach (double n in Copia)
+        {
+            Console.WriteLine(n);
+        }
+    }
+    static void BuscarNumero()
+    {
+        if (numeros.Count == 0)
+        {
+            Console.WriteLine("Lista vazia!");
+            return;
+        }
+        double numero = LerNumero("Digite o número a buscar:");
+        if (numeros.Contains(numero))
+        {
+            Console.WriteLine("Número encontrado!");
+        }
+        else
+        {
+            Console.WriteLine("Número não encontrado!");
+        }
+    }
+    static void MaioreMenor()
+    {
+        if (numeros.Count == 0)
+        {
+            Console.WriteLine("Lista vazia!");
+            return;
+        }
+        double maior = numeros[0];
+        double menor = numeros[0];
+        
+        foreach (double n in numeros)
+        {
+            if (n > maior) maior = n;
+            if (n < menor) menor = n;
+        }
+        Console.WriteLine($"Maior número: {maior}");
+        Console.WriteLine($"Menor número: {menor}");
+    }
+    static double LerNumero(string mensagem)
+    {
+        double numero;
+        Console.WriteLine(mensagem);
+
+        while (!double.TryParse(Console.ReadLine(), out numero))
+        {
+            Console.WriteLine("Valor inválido! Digite novamente:");
+        }
+        return numero;
+    }
+}
